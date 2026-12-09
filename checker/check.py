@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-import html
 import json
 import os
-import re
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -15,22 +12,10 @@ CONFIG_PATH = ROOT / "config.json"
 STATUS_PATH = ROOT / "docs" / "status.json"
 EVENTS_PATH = ROOT / "docs" / "events.json"
 MAX_EVENTS = 300
-STORE_NAMES = {"psdirect": "PS Direct", "target": "Target", "amazon": "Amazon"}
+STORE_NAMES = {"psdirect": "PS Direct"}
 TRANSIENT = {"error", "blocked"}
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 PSDIRECT_API = "https://api.direct.playstation.com/commercewebservices/ps-direct-{region}/users/anonymous/products/productList"
-TARGET_KEY = "9f36aeafbe60771e321a7cc95a78140772ab3e96"
-TARGET_FULFILLMENT = "https://redsky.target.com/redsky_aggregations/v1/web/product_fulfillment_and_variation_hierarchy_v1"
-TARGET_PDP = "https://redsky.target.com/redsky_aggregations/v1/web/pdp_client_v1"
-TARGET_STATUS = {
-    "IN_STOCK": "inStock",
-    "LIMITED_STOCK": "lowStock",
-    "PRE_ORDER_SELLABLE": "inStock",
-    "OUT_OF_STOCK": "outOfStock",
-    "PRE_ORDER_UNSELLABLE": "outOfStock",
-    "UNAVAILABLE": "outOfStock",
-    "DISCONTINUED": "outOfStock",
-}
 
 
 class StoreError(Exception):
@@ -105,83 +90,7 @@ def check_psdirect(products, settings):
     return results
 
 
-def check_target_one(product, settings):
-    location = {
-        "zip": settings["zip"],
-        "state": settings["state"],
-        "latitude": settings["latitude"],
-        "longitude": settings["longitude"],
-    }
-    headers = {"Origin": "https://www.target.com", "Referer": product["url"]}
-    fulfillment = http_json(
-        f"{TARGET_FULFILLMENT}?{urllib.parse.urlencode({'key': TARGET_KEY, 'tcin': product['id'], **location})}", headers
-    )
-    item = (fulfillment.get("data") or {}).get("product") or {}
-    shipping = (item.get("fulfillment") or {}).get("shipping_options") or {}
-    raw_status = shipping.get("availability_status")
-    if raw_status is None:
-        raise StoreError("error", "Target response had no shipping status")
-    result = {"status": TARGET_STATUS.get(raw_status, "outOfStock")}
-    try:
-        pdp = http_json(f"{TARGET_PDP}?{urllib.parse.urlencode({'key': TARGET_KEY, 'tcin': product['id']})}", headers)
-        details = (pdp.get("data") or {}).get("product") or {}
-        result["name"] = ((details.get("item") or {}).get("product_description") or {}).get("title")
-        result["price"] = (details.get("price") or {}).get("formatted_current_price")
-    except StoreError:
-        pass
-    if result.get("name"):
-        result["name"] = html.unescape(result["name"])
-    return result
-
-
-def check_target(products, settings):
-    results = {}
-    for product in products:
-        try:
-            results[product["id"]] = check_target_one(product, settings)
-        except StoreError as error:
-            results[product["id"]] = {"status": error.status, "error": str(error)}
-        time.sleep(1)
-    return results
-
-
-def first_match(pattern, body):
-    match = re.search(pattern, body, re.S)
-    return html.unescape(re.sub(r"\s+", " ", match.group(1))).strip() if match else None
-
-
-def check_amazon_one(product):
-    body = http_get(product["url"], {"Accept": "text/html,application/xhtml+xml"})
-    if "/errors/validateCaptcha" in body or "api-services-support@amazon.com" in body:
-        raise StoreError("blocked", "Amazon showed a robot check")
-    name = first_match(r'id="productTitle"[^>]*>(.*?)</span>', body)
-    if name is None:
-        raise StoreError("error", "Could not read the Amazon page")
-    price = first_match(r'class="a-price[^"]*"[^>]*>\s*<span class="a-offscreen">([^<]+)</span>', body)
-    buybox = first_match(r'id="(?:tabular-buybox|merchantInfoFeature_feature_div|offerDisplayFeatures_desktop)"(.*?)</div>\s*</div>', body) or ""
-    has_cart = 'id="add-to-cart-button"' in body or 'id="buy-now-button"' in body
-    sold_by_amazon = "Amazon.com" in re.sub(r"<[^>]+>", " ", buybox) or "Amazon.com" in (first_match(r'id="merchant-info"[^>]*>(.*?)</div>', body) or "")
-    if not has_cart:
-        status = "outOfStock"
-    elif sold_by_amazon:
-        status = "inStock"
-    else:
-        status = "thirdPartyOnly"
-    return {"status": status, "name": name, "price": price}
-
-
-def check_amazon(products, settings):
-    results = {}
-    for product in products:
-        try:
-            results[product["id"]] = check_amazon_one(product)
-        except StoreError as error:
-            results[product["id"]] = {"status": error.status, "error": str(error)}
-        time.sleep(3)
-    return results
-
-
-CHECKERS = {"psdirect": check_psdirect, "target": check_target, "amazon": check_amazon}
+CHECKERS = {"psdirect": check_psdirect}
 
 
 def telegram(text):

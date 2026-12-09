@@ -68,6 +68,15 @@
   }
   .log .hit { color: #6ee7a0; }
   .empty { color: var(--muted); }
+  .other {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    color: var(--text); text-decoration: none;
+  }
+  .other:hover { border-color: var(--blue); }
+  .other strong { display: block; font-size: 16px; margin-bottom: 4px; }
+  .other span { color: var(--muted); font-size: 14px; }
+  .other .go { color: var(--blue); font-weight: 600; white-space: nowrap; }
   footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -84,10 +93,19 @@
   <div class="banner" id="banner"></div>
   <section class="cards" id="cards"></section>
 
+  <h3>Other stores</h3>
+  <a class="other" href="https://www.nowinstock.net/videogaming/consoles/sonyps5/" target="_blank" rel="noopener">
+    <div>
+      <strong>NowInStock PS5 tracker</strong>
+      <span>Amazon, Walmart, Best Buy, Newegg, Sam's Club and eBay, updated every minute. Free Telegram and Discord alerts are linked on their page.</span>
+    </div>
+    <span class="go">Open →</span>
+  </a>
+
   <h3>Restock log</h3>
   <pre class="log" id="log"></pre>
 
-  <footer>Checked by GitHub Actions about every 5 minutes. This page refreshes itself every minute.</footer>
+  <footer>PS Direct is checked by GitHub Actions about every 5 minutes. This page refreshes itself every minute.</footer>
 </main>
 
 <script>

@@ -2,12 +2,6 @@
   "psdirect": {
     "region": "us"
   },
-  "target": {
-    "zip": "89557",
-    "state": "NV",
-    "latitude": 39.54,
-    "longitude": -119.81
-  },
   "products": [
     {
       "store": "psdirect",
@@ -20,30 +14,6 @@
       "id": "1000049888",
       "label": "PS5 Slim (disc)",
       "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console-1-tb"
-    },
-    {
-      "store": "target",
-      "id": "93620188",
-      "label": "PS5 Pro",
-      "url": "https://www.target.com/p/playstation-5-pro-console/-/A-93620188"
-    },
-    {
-      "store": "target",
-      "id": "90188801",
-      "label": "PS5 Slim (disc)",
-      "url": "https://www.target.com/p/playstation-5-console-slim/-/A-90188801"
-    },
-    {
-      "store": "amazon",
-      "id": "B0FRGTYSL5",
-      "label": "PlayStation 5",
-      "url": "https://www.amazon.com/dp/B0FRGTYSL5"
-    },
-    {
-      "store": "amazon",
-      "id": "B0FTMY4YZ2",
-      "label": "PlayStation 5",
-      "url": "https://www.amazon.com/dp/B0FTMY4YZ2"
     }
   ]
 }

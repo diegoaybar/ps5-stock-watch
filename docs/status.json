@@ -26,46 +26,6 @@
       "id": "1000049888",
       "label": "PS5 Slim (disc)",
       "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console-1-tb"
-    },
-    {
-      "error": "HTTP 435",
-      "status": "unknown",
-      "key": "target:93620188",
-      "store": "target",
-      "storeName": "Target",
-      "id": "93620188",
-      "label": "PS5 Pro",
-      "url": "https://www.target.com/p/playstation-5-pro-console/-/A-93620188"
-    },
-    {
-      "error": "HTTP 435",
-      "status": "unknown",
-      "key": "target:90188801",
-      "store": "target",
-      "storeName": "Target",
-      "id": "90188801",
-      "label": "PS5 Slim (disc)",
-      "url": "https://www.target.com/p/playstation-5-console-slim/-/A-90188801"
-    },
-    {
-      "error": "Amazon showed a robot check",
-      "status": "unknown",
-      "key": "amazon:B0FRGTYSL5",
-      "store": "amazon",
-      "storeName": "Amazon",
-      "id": "B0FRGTYSL5",
-      "label": "PlayStation 5",
-      "url": "https://www.amazon.com/dp/B0FRGTYSL5"
-    },
-    {
-      "error": "Amazon showed a robot check",
-      "status": "unknown",
-      "key": "amazon:B0FTMY4YZ2",
-      "store": "amazon",
-      "storeName": "Amazon",
-      "id": "B0FTMY4YZ2",
-      "label": "PlayStation 5",
-      "url": "https://www.amazon.com/dp/B0FTMY4YZ2"
     }
   ]
 }
