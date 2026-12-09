@@ -40,7 +40,10 @@ def fetch(region, codes):
     query = urllib.parse.urlencode({"fields": "BASIC", "productCodes": ",".join(codes)})
     request = urllib.request.Request(f"{API.format(region=region)}?{query}", headers=HEADERS)
     with urllib.request.urlopen(request, timeout=25) as response:
-        return json.load(response).get("products", [])
+        data = json.load(response)
+        if os.environ.get("DUMP_RAW"):
+            print(json.dumps(data, indent=1)[:6000])
+        return data.get("products", [])
 
 
 def telegram(text):
