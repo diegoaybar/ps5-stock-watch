@@ -1,0 +1,15 @@
+{
+  "region": "us",
+  "products": [
+    {
+      "code": "1000046529",
+      "label": "PS5 Pro",
+      "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-pro-console"
+    },
+    {
+      "code": "1000050805",
+      "label": "PS5 Pro (2025 revision)",
+      "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-pro-console"
+    }
+  ]
+}
