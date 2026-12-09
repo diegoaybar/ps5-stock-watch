@@ -40,10 +40,18 @@ def fetch(region, codes):
     query = urllib.parse.urlencode({"fields": "BASIC", "productCodes": ",".join(codes)})
     request = urllib.request.Request(f"{API.format(region=region)}?{query}", headers=HEADERS)
     with urllib.request.urlopen(request, timeout=25) as response:
-        data = json.load(response)
-        if os.environ.get("DUMP_RAW"):
-            print(json.dumps(data, indent=1)[:6000])
-        return data.get("products", [])
+        return json.load(response).get("products", [])
+
+
+def format_price(raw):
+    price = raw.get("price") or {}
+    if price.get("formattedValue"):
+        return price["formattedValue"]
+    if price.get("basePrice"):
+        return f"{price.get('currencySymbol', '$')}{price['basePrice']}.{price.get('decimalPrice', '00')}"
+    if price.get("value") is not None:
+        return f"${price['value']:.2f}"
+    return None
 
 
 def telegram(text):
@@ -94,7 +102,7 @@ def check(config, previous):
             else:
                 status = (raw.get("stock") or {}).get("stockLevelStatus", "unknown")
                 name = raw.get("name")
-                price = (raw.get("price") or {}).get("formattedValue")
+                price = format_price(raw)
             product = {
                 "code": code,
                 "label": entry["label"],
