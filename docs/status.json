@@ -19,24 +19,6 @@
       "price": "$649.00",
       "status": "outOfStock",
       "since": "2026-12-09T04:49:59+00:00"
-    },
-    {
-      "code": "1000039671",
-      "label": "PS5 Slim (disc)",
-      "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console",
-      "name": null,
-      "price": null,
-      "status": "unknown",
-      "since": "2026-12-09T04:49:59+00:00"
-    },
-    {
-      "code": "1000038899",
-      "label": "PS5 Slim (disc)",
-      "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console",
-      "name": null,
-      "price": null,
-      "status": "unknown",
-      "since": "2026-12-09T04:49:59+00:00"
     }
   ]
 }
