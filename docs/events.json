@@ -6,5 +6,29 @@
     "from": null,
     "to": "outOfStock",
     "price": null
+  },
+  {
+    "time": "2026-12-09T04:49:59+00:00",
+    "code": "1000049888",
+    "name": "PlayStation\u00ae5 Console - 1 TB",
+    "from": null,
+    "to": "outOfStock",
+    "price": "$649.00"
+  },
+  {
+    "time": "2026-12-09T04:49:59+00:00",
+    "code": "1000039671",
+    "name": "PS5 Slim (disc)",
+    "from": null,
+    "to": "unknown",
+    "price": null
+  },
+  {
+    "time": "2026-12-09T04:49:59+00:00",
+    "code": "1000038899",
+    "name": "PS5 Slim (disc)",
+    "from": null,
+    "to": "unknown",
+    "price": null
   }
 ]
