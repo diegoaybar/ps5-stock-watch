@@ -1,24 +1,31 @@
 {
   "checkedAt": "2026-12-09T04:49:59+00:00",
-  "error": null,
   "products": [
     {
-      "code": "1000050805",
       "label": "PS5 Pro",
       "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-pro-console",
       "name": "PlayStation\u00ae5 Pro Console",
       "price": "$899.00",
       "status": "outOfStock",
-      "since": "2026-12-09T04:43:35+00:00"
+      "since": "2026-12-09T04:43:35+00:00",
+      "key": "psdirect:1000050805",
+      "store": "psdirect",
+      "storeName": "PS Direct",
+      "id": "1000050805",
+      "error": null
     },
     {
-      "code": "1000049888",
       "label": "PS5 Slim (disc)",
       "url": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console",
       "name": "PlayStation\u00ae5 Console - 1 TB",
       "price": "$649.00",
       "status": "outOfStock",
-      "since": "2026-12-09T04:49:59+00:00"
+      "since": "2026-12-09T04:49:59+00:00",
+      "key": "psdirect:1000049888",
+      "store": "psdirect",
+      "storeName": "PS Direct",
+      "id": "1000049888",
+      "error": null
     }
   ]
 }

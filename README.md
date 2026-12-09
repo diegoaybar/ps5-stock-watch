@@ -1,6 +1,6 @@
-# PS Direct Stock Watch
+# PS5 Stock Watch
 
-GitHub Actions checks PlayStation Direct's public product API about every 5 minutes and publishes the result to a GitHub Pages dashboard. Telegram alerts are optional.
+GitHub Actions checks PS Direct, Target and Amazon about every 5 minutes and publishes the result to a GitHub Pages dashboard. Telegram alerts are optional.
 
 ## How it works
 

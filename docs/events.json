@@ -1,18 +1,20 @@
 [
   {
     "time": "2026-12-09T04:43:35+00:00",
-    "code": "1000050805",
     "name": "PlayStation\u00ae5 Pro Console",
     "from": null,
     "to": "outOfStock",
-    "price": null
+    "price": null,
+    "key": "psdirect:1000050805",
+    "store": "PS Direct"
   },
   {
     "time": "2026-12-09T04:49:59+00:00",
-    "code": "1000049888",
     "name": "PlayStation\u00ae5 Console - 1 TB",
     "from": null,
     "to": "outOfStock",
-    "price": "$649.00"
+    "price": "$649.00",
+    "key": "psdirect:1000049888",
+    "store": "PS Direct"
   }
 ]

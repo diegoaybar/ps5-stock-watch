@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS Direct Stock Watch</title>
+<title>PS5 Stock Watch</title>
 <style>
   :root {
     --bg: #0b0d12;
@@ -50,6 +50,10 @@
   .pill.outOfStock { background: #2a2f3b; color: #b7bfcf; }
   .pill.lowStock { background: #3a2c0b; color: #fcd34d; }
   .pill.unknown, .pill.notFound { background: #3b1717; color: #fca5a5; }
+  .pill.thirdPartyOnly { background: #2d2440; color: #c4b5fd; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .store { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .warn { color: #f8d58a; font-size: 13px; }
   .meta { color: var(--muted); font-size: 13px; }
   .card a.buy {
     margin-top: auto; text-align: center; text-decoration: none; color: white; background: var(--blue);
@@ -71,7 +75,7 @@
 <main>
   <header>
     <div>
-      <h1>PS Direct Stock Watch</h1>
+      <h1>PS5 Stock Watch</h1>
       <p class="sub" id="checked">Loading…</p>
     </div>
     <button id="notify" class="ghost">Enable alerts in this tab</button>
@@ -87,7 +91,8 @@
 </main>
 
 <script>
-  const LABELS = { inStock: "In stock", outOfStock: "Out of stock", lowStock: "Low stock", notFound: "Code not found", unknown: "Unknown" };
+  const LABELS = { inStock: "In stock", outOfStock: "Out of stock", lowStock: "Low stock", thirdPartyOnly: "3rd-party sellers only", notFound: "Code not found", unknown: "Not checked yet" };
+  const IN = new Set(["inStock", "lowStock"]);
   let lastStatuses = null;
   let alertsOn = false;
 
@@ -118,7 +123,7 @@
     if (!alertsOn) return;
     beep();
     if (Notification.permission === "granted") {
-      new Notification(`${product.name || product.label} in stock`, { body: `${product.price || ""} – go now!` })
+      new Notification(`${product.name || product.label} in stock at ${product.storeName}`, { body: `${product.price || ""} – go now!` })
         .onclick = () => window.open(product.url, "_blank");
     }
   }
@@ -138,12 +143,16 @@
       return;
     }
     for (const p of status.products) {
-      const card = el("article", "card" + (p.status === "inStock" ? " in" : ""));
+      const card = el("article", "card" + (IN.has(p.status) ? " in" : ""));
+      const top = el("div", "top");
+      top.append(el("span", "store", p.storeName || "PS Direct"));
+      top.append(el("span", `pill ${p.status}`, LABELS[p.status] || p.status));
+      card.append(top);
       card.append(el("h2", null, p.name || p.label));
-      card.append(el("span", `pill ${p.status}`, LABELS[p.status] || p.status));
       card.append(el("div", "price", p.price || "—"));
-      card.append(el("div", "meta", `Code ${p.code} · this status since ${ago(p.since)}`));
-      const buy = el("a", "buy", p.status === "inStock" ? "Buy on PS Direct →" : "Open product page");
+      card.append(el("div", "meta", `${p.label} · ${p.id} · this status since ${ago(p.since)}`));
+      if (p.error) card.append(el("div", "warn", `Last check failed (${p.error}). Showing last known status.`));
+      const buy = el("a", "buy", IN.has(p.status) ? `Buy at ${p.storeName} →` : "Open product page");
       buy.href = p.url;
       buy.target = "_blank";
       buy.rel = "noopener";
@@ -160,8 +169,9 @@
       return;
     }
     for (const e of [...events].reverse()) {
-      const line = `${stamp(e.time)} ${e.name}: ${e.to}${e.to === "inStock" && e.price ? ` at ${e.price}. Go now!` : ""}\n`;
-      log.append(el("span", e.to === "inStock" ? "hit" : null, line));
+      const hit = IN.has(e.to);
+      const line = `${stamp(e.time)} ${e.store || "PS Direct"} | ${e.name}: ${e.to}${hit && e.price ? ` at ${e.price}. Go now!` : ""}\n`;
+      log.append(el("span", hit ? "hit" : null, line));
     }
   }
 
@@ -174,15 +184,17 @@
       ]);
       document.getElementById("checked").textContent = `Last checked ${ago(status.checkedAt)}`;
       const banner = document.getElementById("banner");
-      banner.style.display = status.error ? "block" : "none";
-      banner.textContent = status.error ? `Last check failed: ${status.error}. Showing the last known status.` : "";
+      const failing = (status.products || []).filter(p => p.error).map(p => p.storeName);
+      const stores = [...new Set(failing)];
+      banner.style.display = stores.length ? "block" : "none";
+      banner.textContent = stores.length ? `Couldn't check ${stores.join(", ")} on the last run. Those cards show their last known status.` : "";
       renderCards(status);
       renderLog(events);
 
-      const statuses = Object.fromEntries((status.products || []).map(p => [p.code, p.status]));
+      const statuses = Object.fromEntries((status.products || []).map(p => [p.key, p.status]));
       if (lastStatuses) {
         for (const p of status.products || []) {
-          if (p.status === "inStock" && lastStatuses[p.code] !== "inStock") alertRestock(p);
+          if (IN.has(p.status) && !IN.has(lastStatuses[p.key])) alertRestock(p);
         }
       }
       lastStatuses = statuses;
