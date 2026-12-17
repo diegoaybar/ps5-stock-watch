@@ -34,5 +34,23 @@
     "from": "outOfStock",
     "to": "inStock",
     "price": "$649.00"
+  },
+  {
+    "time": "2026-12-17T22:28:42+00:00",
+    "key": "psdirect:1000050805",
+    "store": "PS Direct",
+    "name": "PlayStation\u00ae5 Pro Console",
+    "from": "inStock",
+    "to": "outOfStock",
+    "price": "$899.00"
+  },
+  {
+    "time": "2026-12-17T22:28:42+00:00",
+    "key": "psdirect:1000049888",
+    "store": "PS Direct",
+    "name": "PlayStation\u00ae5 Console - 1 TB",
+    "from": "inStock",
+    "to": "outOfStock",
+    "price": "$649.00"
   }
 ]
